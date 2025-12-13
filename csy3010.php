@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+	<head>
+		<title>University of Northampton - Media Technology</title>
+		<link rel="stylesheet" href="uon.css" />
+	</head>
+
+	<body>
+		<header>
+			<img src="logo.jpg" alt="logo" />
+			<ul>
+				<li>Year 1
+					<ul>
+						<li><a href="csy1014.html">CSY1014 Computer Systems</a></li>
+						<li><a href="csy1017.html">CSY1017 Computer Communications</a></li>
+						<li><a href="csy1018.html">CSY1018 Internet Technology</a></li>
+						<li><a href="csy1019.html">CSY1019 Software Engineering 1</a></li>
+					</ul>
+				</li>
+				<li>Year 2
+					<ul>
+						<li><a href="csy2001.html">CSY2001 Computer Networks</a></li>
+						<li><a href="csy2002.html">CSY2002 Operating Systems</a></li>
+						<li><a href="csy2006.html">CSY2006 Software Engineering 2</a></li>
+						<li><a href="csy2027.html">CSY2027 Group Project</a></li>
+					</ul>
+				</li>
+
+				<li>Year 3
+
+					<ul>
+						<li><a href="csy3010.html">CSY3010 Media Technology</a></li>
+						<li><a href="csy3013.html">CSY3013 Software Engineering 3</a></li>
+						<li><a href="csy3015.html">CSY3015 Real Time and and Embedded Systems</a></li>
+						<li><a href="csy4010.html">CSY4010 Computing dissertation</a></li>
+					</ul>
+				</li>
+			</ul>
+		</header>
+		<section></section>
+		<main>
+			<h1>CSY3010 Media Technology</h1>
+
+<p>Media Technology is an important aspect to Computer Science. This Media Technology module is designed to introduce the technology relevant to multi-media systems. This includes computer graphics, text, audio and video. Media manipulation techniques are studied. Media compression techniques are also investigated. In addition the module provides an insight into colour spaces and their relevance. The module develops a framework from which the student can develop multimedia systems in a third generation computer language. </p>
+		</main>
+
+		<aside>
+
+			<ul>
+				<li>Year 3
+
+					<ul>
+						<li><a href="csy3010.html">CSY3010 Media Technology</a></li>
+						<li><a href="csy3013.html">CSY3013 Software Engineering 3</a></li>
+						<li><a href="csy3015.html">CSY3015 Real Time and and Embedded Systems</a></li>
+						<li><a href="csy4010.html">CSY4010 Computing dissertation</a></li>
+					</ul>
+				</li>
+			</ul>
+
+		</aside>
+
+		<footer>
+			<a href="login.php">login</a> 
+<!--  only visable to admins -->
+			<?php if (!empty($_SESSION['is_admin']) && $_SESSION['is_admin'] === true): ?> 
+				<hr>
+				<p><strong>Admin Tools</strong></p>
+				<ul>
+					<li><a href="change_subjects.php">Manage Users</a></li>
+					<li><a href="edit_accounts.php">Edit Accounts</a></li>
+					<li><a href="registration.php">View Logs</a></li>
+				</ul>
+			<?php endif; ?>
+		</footer>
+
+	</body>
+
+</html>
