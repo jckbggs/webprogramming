@@ -91,25 +91,21 @@ session_start();
 		</aside>
 
 		<footer>
-    <?php if (!empty($_SESSION['user_id'])): ?>
-        <form method="post" action="logout.php" style="display:inline;">
-            <button type="submit">Logout</button>
-        </form>
-    <?php else: ?>
-        <a href="login.php">Login</a>
-    <?php endif; ?>
-
-    <!-- only visible to admins -->
-    <?php if (!empty($_SESSION['is_admin']) && $_SESSION['is_admin'] === true): ?> 
-        <hr>
-        <p><strong>Admin Pages</strong></p>
-        <ul>
-            <li><a href="change_subjects.php">Manage Users</a></li>
-            <li><a href="edit_accounts.php">Edit Accounts</a></li>
-            <li><a href="registration.php">View Logs</a></li>
-        </ul>
-    <?php endif; ?>
-</footer>
+			<a href="login.php">login</a> 
+			<a href="course_search.php">course search</a>
+			<a href="enquiries.php">make an enquiry</a>
+<!--  only visable to admins -->
+			<?php if (!empty($_SESSION['is_admin']) && $_SESSION['is_admin'] === true): ?> 
+				<hr>
+				<p><strong>Admin Tools</strong></p>
+				<ul>
+					<li><a href="change_subjects.php">subject managent</a></li>
+					<li><a href="edit_accounts.php">Edit Accounts</a></li>
+					<li><a href="registration.php">manage users</a></li>
+					<li><a href="view_enquiries.php">view enquireies</a></li>
+				</ul>
+			<?php endif; ?>
+		</footer>
 
 
 	</body>

@@ -1,6 +1,93 @@
 <?php
+session_start();
+require 'db_connect';
 
-// admins can see unresponded enquiries and info for the enquiries
+if (empty($_SESSION['is_admin']) || $_SESSION['is_admin'] !== true) {
+    die("Access denied.");
+}
 
+try {
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password,
+        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+    );
 
+    //form submission
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['answered'])) {
+
+        $sql = "UPDATE user_requests 
+                SET answered = 'y' 
+                WHERE req_id = :req_id";
+
+        $stmt = $pdo->prepare($sql);
+
+        foreach ($_POST['answered'] as $req_id) {
+            $stmt->execute([':req_id' => (int)$req_id]);
+        }
+
+        header("Location: view_requests.php");
+        exit;
+    }
+
+    $stmt = $pdo->query(
+        "SELECT req_id, user_id, req_details, answered
+         FROM user_requests"
+    );
+
+    $requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $e) {
+    die("Database error: " . $e->getMessage());
+}
 ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Requests</title>
+</head>
+<body>
+
+<h2>User Requests</h2>
+
+<form method="post" action="view_requests.php">
+
+<table>
+    <tr>
+        <th>Answered</th>
+        <th>Request ID</th>
+        <th>User ID</th>
+        <th>Request Details</th>
+        <th>Status</th>
+    </tr>
+
+    <?php foreach ($requests as $req): ?>
+        <tr>
+            <td style="text-align:center;">
+                <?php if ($req['answered'] === 'n'): ?>
+                    <input type="checkbox" name="answered[]" value="<?= (int)$req['req_id'] ?>">
+                <?php else: ?>
+                    ✓
+                <?php endif; ?>
+            </td>
+
+            <td><?= htmlspecialchars($req['req_id']) ?></td>
+            <td><?= htmlspecialchars($req['user_id']) ?></td>
+            <td><?= nl2br(htmlspecialchars($req['req_details'])) ?></td>
+            <td><?= $req['answered'] === 'y' ? 'Answered' : 'Pending' ?></td>
+        </tr>
+    <?php endforeach; ?>
+
+</table>
+
+<br>
+
+<button type="submit">Update Selected Requests</button>
+
+</form>
+
+</body>
+</html>

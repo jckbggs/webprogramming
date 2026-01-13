@@ -1,7 +1,10 @@
-change subjects
-course search
-enquiries
-view enquiries
 
-fix db_connect
-add logout button and link to logout.php
+ -- course search that only shows 10 items per page
+ -- sort out tables
+
+ --get the completed footer on all all page and delete the page
+
+
+
+
+
