@@ -51,7 +51,7 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAl
 </head>
 <body>
 
-<h2>Manage Subjects</h2>
+<h2>Change Subjects</h2>
 
 <script>
         function toggleForm() {
@@ -131,6 +131,7 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAl
             <li><a href="edit_accounts.php">Edit Accounts</a></li>
             <li><a href="registration.php">Manage Users</a></li>
             <li><a href="view_enquiries.php">View Enquiries</a></li>
+            <li><a href="edit_courses.php">Edit Courses</a></li>
         </ul>
     <?php endif; ?>
 </footer>

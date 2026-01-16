@@ -83,6 +83,7 @@ Learning environments are offered to enable students to gain a basic comprehensi
             	<li><a href="edit_accounts.php">Edit Accounts</a></li>
             	<li><a href="registration.php">Manage Users</a></li>
             	<li><a href="view_enquiries.php">View Enquiries</a></li>
+				<li><a href="edit_courses.php">Edit Courses</a></li>
         	</ul>
     		<?php endif; ?>
 		</footer>

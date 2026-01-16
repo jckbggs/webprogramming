@@ -1,0 +1,130 @@
+# Report
+
+Name: Jack Biggs
+Student ID: 24804151
+
+## Superadmin username/password
+
+Superadmin username: jack@example.com
+Superadmin passsword: jack
+
+## Tickets completed 
+
+### Ticket NMP-0001: User accounts
+
+#### 1. A superadmin can log in and add new accounts
+Completed: Yes
+login, registration
+
+#### 2. Once a new account is added that new user can log in to the website and add subject areas (NMP-0002) and courses (NMP-0003).
+Completed: Yes
+
+
+#### 3. A superadmin can delete accounts
+Completed: Yes
+edit_accounts
+
+
+#### 4. The superadmin account cannot be deleted
+Completed: Yes
+
+
+#### 5. Accounts that are not the superadmin should not be able to add/remove accounts
+Completed: Yes
+
+### Ticket NMP-0002: Add/display subject areas
+
+#### 1.Logged in admin users can add new subject areas and rename existing subject areas or delete them entirely.
+Completed: Yes
+change_subjects
+
+#### 2. Users who are not logged in should not be able to add/edit/delete subject areas.
+Completed: Yes
+
+#### 3. Once a subject area is added it appears in the menu as a clickable link
+Completed: No
+
+#### 4. Clicking one of the subject areas should go to a page (within the standard layout provided) that has a heading of the chosen subject area. E.g. clicking “History” shows a page with a heading that says “History”
+Completed: No
+
+### Ticket NMP-0003: Add/display courses
+
+#### 1. Courses can be added with all the data listed above
+Completed: Yes
+
+
+#### 2. Once a course is added it can be added or updated.
+Completed: Yes/No/Partially
+File(s) containing feature:
+- (e.g. public/file.php)
+
+#### 3. It should be possible to move the course from one subject area to another
+Completed: Yes/No/Partially
+File(s) containing feature:
+- (e.g. public/file.php)
+
+#### 4. After a course has been added it should be visible on the public side of the website on the relevant subject area page.
+Completed: Yes/No/Partially
+File(s) containing feature:
+- (e.g. public/file.php)
+
+
+### Ticket NMP-0004: Enquiries
+
+#### 1. Anyone viewing the website can submit an enquiry
+Completed: Yes
+enquireies
+
+#### 2. Submitted enquiries are visible to admins as long as they are logged in
+Completed: Yes
+view_enquiries
+
+#### 3. Enquires can be marked as “Responded to” and it logs who responded to the enquiry based on who’s logged in
+Completed: Yes
+view_enquiries
+
+#### 4. Have a way to show pending enquiries (those which have not been responded to)
+Completed: Yes/No/Partially
+File(s) containing feature:
+- (e.g. public/file.php)
+
+#### 5. Have a way to show responded to enquirie
+Completed: paritally?
+view_enquireies shows user ID
+
+### Ticket NMP-0005: Course search
+
+#### 1. Users can search by type
+Completed: Yes
+course_search
+
+#### 2. Users can search by subject area
+Completed: Yes
+
+#### 3. Users can search by duration
+Completed: Yes
+
+#### 4. Users can search by entering one, two or all three criteria
+Completed: Yes
+
+### Ticket NMP-0006: Part time courses
+
+1 Add an option to mark a course as having a part time option when adding and editing a cours#### e
+Completed: Yes
+
+#### 2. Display whether a course can be completed part time on the course information on the list when clicking the subject area
+Completed: Yes
+
+#### 3. Display whether a course can be completed part time on the course information on the list in the search results from NMP-0005
+Completed: Yes
+
+#### 4. Update the search functionality from NMP-0005 with an option to only show courses which can be completed part time
+Completed: Yes
+
+### Ticket NMP-0007: Pagination
+1. Display 10 courses on the subject area page with a list of page numbers which can be clicked on####  and navigated to
+Completed: Yes
+
+#### 2. Add the same pagination to the search results page
+Completed: Yes
+
