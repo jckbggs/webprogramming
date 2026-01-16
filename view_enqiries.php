@@ -48,6 +48,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <title>View Requests</title>
+    <link rel="stylesheet" href="uon.css" />
 </head>
 <body>
 

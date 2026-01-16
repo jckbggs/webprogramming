@@ -37,6 +37,7 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAl
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="stylesheet" href="uon.css" />
     <title>Subjects</title>
     <script>
         function toggleForm() {

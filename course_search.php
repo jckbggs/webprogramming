@@ -64,6 +64,7 @@ $courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="uon.css" />
 <meta charset="UTF-8">
 <title>Course Search</title>
 
