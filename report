@@ -54,19 +54,14 @@ Completed: Yes
 
 
 #### 2. Once a course is added it can be added or updated.
-Completed: Yes/No/Partially
-File(s) containing feature:
-- (e.g. public/file.php)
+Completed: Yes
 
 #### 3. It should be possible to move the course from one subject area to another
-Completed: Yes/No/Partially
-File(s) containing feature:
-- (e.g. public/file.php)
+Completed: Yes
 
 #### 4. After a course has been added it should be visible on the public side of the website on the relevant subject area page.
-Completed: Yes/No/Partially
-File(s) containing feature:
-- (e.g. public/file.php)
+Completed: partially
+it will be on course_search
 
 
 ### Ticket NMP-0004: Enquiries
@@ -84,9 +79,7 @@ Completed: Yes
 view_enquiries
 
 #### 4. Have a way to show pending enquiries (those which have not been responded to)
-Completed: Yes/No/Partially
-File(s) containing feature:
-- (e.g. public/file.php)
+Completed: Yes
 
 #### 5. Have a way to show responded to enquirie
 Completed: paritally?
