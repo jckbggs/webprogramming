@@ -116,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p><strong>Admin Tools</strong></p>
     <ul>
         <li><a href="change_subjects.php">Subject Management</a></li>
-        <li><a href="edit_accounts.php">Edit Accounts</a></li>
+        <li><a href="user_list.php">Edit Accounts</a></li>        
         <li><a href="registration.php">Manage Users</a></li>
         <li><a href="view_enquiries.php">View Enquiries</a></li>
         <li><a href="edit_courses.php">Edit Courses</a></li>

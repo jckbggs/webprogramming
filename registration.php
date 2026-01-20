@@ -60,10 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <button type="submit">Register User</button>
 </form>
 
-</body>
+</form>
 
-<footer>
-    <?php if (empty($_SESSION['user_id'])): ?>
+
+
+</html>    <?php if (empty($_SESSION['user_id'])): ?>
        	<a href="login.php">Login</a>
    	<?php else: ?>
         <a href="logout.php">Logout</a>
@@ -86,4 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 </footer>
 
+
+</body> <!-- i had an error with end body tag being before on serveral pages, coderabbit caught it -->
 </html>

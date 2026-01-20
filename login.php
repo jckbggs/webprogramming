@@ -57,7 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <button type="submit">Login</button>
 </form>
 
-</body>
 
 <footer>
     <?php if (empty($_SESSION['user_id'])): ?>
@@ -84,4 +83,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </footer>
 
 
+</body>
 </html>

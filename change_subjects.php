@@ -110,7 +110,6 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAl
     </form>
 </div>
 
-</body>
 
 <footer>
     <?php if (empty($_SESSION['user_id'])): ?>
@@ -135,5 +134,7 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAl
         </ul>
     <?php endif; ?>
 </footer>
+
+</body>
 
 </html>

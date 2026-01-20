@@ -27,7 +27,7 @@ try {
             $stmt->execute([':req_id' => (int)$req_id]);
         }
 
-        header("Location: view_requests.php");
+        header("Location: view_enquiries.php");
         exit;
     }
 

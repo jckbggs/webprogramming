@@ -30,9 +30,8 @@ session_start();
 						<li><a href="csy2027.html">CSY2027 Group Project</a></li>
 					</ul>
 				</li>
-
-				</li>
-				<li>Year 3
+			</li>
+			<li>Year 3
 
 					<ul>
 						<li><a href="csy3010.html">CSY3010 Media Technology</a></li>
@@ -91,7 +90,7 @@ session_start();
 		</aside>
 
 
-	</body>
+
 
 <footer>
     <?php if (empty($_SESSION['user_id'])): ?>
@@ -116,5 +115,7 @@ session_start();
     </ul>
     <?php endif; ?>
 </footer>
+
+</body>
 
 </html>

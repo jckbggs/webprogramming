@@ -37,9 +37,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         echo "enquiry submitted successfully.";
 
     } catch (PDOException $e) {
-        die("Database error: " . $e->getMessage());
-    }
-}
+        error_log("Database error in enquiries.php: " . $e->getMessage());
+        die("An error occurred while submitting your request. Please try again later.");
+    }}
 ?>
 
 
@@ -54,14 +54,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <h2>Submit a Request to Admin</h2>
 
-<form method="post" action="submit_request.php">
+<form method="post" action="enquiries.php">    
     <label for="req_details">Request Details:</label><br><br>
     <textarea name="req_details" id="req_details" rows="6" cols="50" required></textarea><br><br>
 
     <button type="submit">Submit Request</button>
 </form>
-
-</body>
 
 <footer>
     <?php if (empty($_SESSION['user_id'])): ?>
@@ -87,4 +85,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 </footer>
 
+</body>
 </html>

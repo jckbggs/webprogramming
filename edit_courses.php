@@ -26,6 +26,8 @@ if (isset($_POST['create_course'])) {
 
 // edit course
 if (isset($_POST['edit_course'])) {
+
+
     $stmt = $pdo->prepare(
         "UPDATE courses
          SET course_description = :description,
@@ -144,7 +146,6 @@ $courses = $pdo->query(
     </form>
 </div>
 
-</body>
 
 <footer>
 <?php if (empty($_SESSION['user_id'])): ?>
@@ -168,5 +169,7 @@ $courses = $pdo->query(
 </ul>
 <?php endif; ?>
 </footer>
+
+</body>
 
 </html>
