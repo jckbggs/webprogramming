@@ -4,9 +4,8 @@ require 'db_connect.php';
 
 // pagination 
 $limit = 10;
-$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int)$_GET['page'] : 1;
+$page = isset($_GET['page']) && is_numeric($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
 $offset = ($page - 1) * $limit;
-
 // filters
 $subject  = $_GET['subject']  ?? '';
 $type     = $_GET['type']     ?? '';
@@ -133,7 +132,7 @@ function closePopup() {
     <button onclick="closePopup()">Close</button>
 </div>
 
-</body>
+
 
 <footer>
     <?php if (empty($_SESSION['user_id'])): ?>
@@ -158,5 +157,6 @@ function closePopup() {
         </ul>
     <?php endif; ?>
 </footer>
+</body>
 
 </html>
