@@ -54,8 +54,7 @@ try {
 
 <h2>User Requests</h2>
 
-<form method="post" action="view_requests.php">
-
+<form method="post" action="view_enquiries.php">
 <table>
     <tr>
         <th>Answered</th>
@@ -90,7 +89,6 @@ try {
 
 </form>
 
-</body>
 
 <footer>
     <?php if (empty($_SESSION['user_id'])): ?>
@@ -116,4 +114,5 @@ try {
     <?php endif; ?>
 </footer>
 
+</body>
 </html>
