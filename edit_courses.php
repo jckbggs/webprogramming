@@ -26,8 +26,6 @@ if (isset($_POST['create_course'])) {
 
 // edit course
 if (isset($_POST['edit_course'])) {
-
-
     $stmt = $pdo->prepare(
         "UPDATE courses
          SET course_description = :description,
@@ -36,6 +34,7 @@ if (isset($_POST['edit_course'])) {
              course_subject = :subject
          WHERE course_id = :id"
     );
+
 
     $stmt->execute([
         ':description' => $_POST['course_description'],
@@ -46,13 +45,14 @@ if (isset($_POST['edit_course'])) {
     ]);
 }
 
-// delete
+// delete form
 if (isset($_POST['delete_course'])) {
     $stmt = $pdo->prepare("DELETE FROM courses WHERE course_id = :id");
     $stmt->execute([
         ':id' => $_POST['course_id']
     ]);
 }
+
 
 // fetch
 $courses = $pdo->query(
@@ -66,6 +66,7 @@ $courses = $pdo->query(
     <link rel="stylesheet" href="uon.css" />
     <title>Manage Courses</title>
 
+
     <script>
         function toggleForm() {
             const choice = document.getElementById("formChoice").value;
@@ -78,6 +79,9 @@ $courses = $pdo->query(
 </head>
 <body>
 
+<?php require 'header.php'; ?>
+
+
 <h2>Manage Courses</h2>
 
 <!-- form selector -->
@@ -88,6 +92,7 @@ $courses = $pdo->query(
     <option value="edit">Edit / Delete Course</option>
 </select>
 
+
 <hr>
 
 <!-- create form -->
@@ -97,24 +102,30 @@ $courses = $pdo->query(
         <label>Description</label><br>
         <input type="text" name="course_description" required><br><br>
 
+
         <label>Course Type</label><br>
         <input type="text" name="course_type" required><br><br>
+
 
         <label>Course Duration</label><br>
         <input type="text" name="course_duration" required><br><br>
 
+
         <label>Course Subject</label><br>
         <input type="text" name="course_subject" required><br><br>
+
 
         <button type="submit" name="create_course">Add Course</button>
     </form>
 </div>
+
 
 <!-- edit or delete form -->
 <div id="editForm" style="display:none;">
     <h3>Edit or Delete Course</h3>
     <form method="post"
           onsubmit="return confirm('Are you sure you want to perform this action?');">
+
 
         <label>Select Course</label><br>
         <select name="course_id" required>
@@ -125,17 +136,22 @@ $courses = $pdo->query(
             <?php endforeach; ?>
         </select><br><br>
 
+
         <label>New Description</label><br>
         <input type="text" name="course_description" required><br><br>
+
 
         <label>New Course Type</label><br>
         <input type="text" name="course_type" required><br><br>
 
+
         <label>New Duration</label><br>
         <input type="text" name="course_duration" required><br><br>
 
+
         <label>New Subject</label><br>
         <input type="text" name="course_subject" required><br><br>
+
 
         <button type="submit" name="edit_course">Update Course</button>
         <br><br>
@@ -147,29 +163,6 @@ $courses = $pdo->query(
 </div>
 
 
-<footer>
-<?php if (empty($_SESSION['user_id'])): ?>
-    <a href="login.php">Login</a>
-<?php else: ?>
-    <a href="logout.php">Logout</a>
-<?php endif; ?>
-
-<a href="course_search.php">Course Search</a>
-<a href="enquiries.php">Make an Enquiry</a>
-
-<?php if (!empty($_SESSION['is_admin']) && $_SESSION['is_admin'] === true): ?>
-<hr>
-<p><strong>Admin Tools</strong></p>
-<ul>
-    <li><a href="change_subjects.php">Subject Management</a></li>
-    <li><a href="edit_accounts.php">Edit Accounts</a></li>
-    <li><a href="registration.php">Manage Users</a></li>
-    <li><a href="view_enquiries.php">View Enquiries</a></li>
-    <li><a href="edit_courses.php">Edit Courses</a></li>
-</ul>
-<?php endif; ?>
-</footer>
-
+<?php require 'footer.php'; ?>
 </body>
-
 </html>

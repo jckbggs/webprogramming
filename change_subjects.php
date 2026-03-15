@@ -2,38 +2,61 @@
 session_start();
 require 'db_connect.php';
 
-// create subjecct
-if (isset($_POST['create_subject'])) {
-    $stmt = $pdo->prepare(
-        "INSERT INTO subjects (subject_name, subject_description)
-         VALUES (:name, :description)"
-    );
+// admin check
+if (empty($_SESSION['user_id']) || empty($_SESSION['is_admin']) || $_SESSION['is_admin'] !== true) {
+    header("Location: login.php");
+    exit;
+}
 
-    $stmt->execute([
-        ':name' => $_POST['subject_name'],
-        ':description' => $_POST['subject_description']
-    ]);
+$msg = '';
+
+
+// create subject
+if (isset($_POST['create_subject'])) {
+    $subject_name = trim($_POST['sname']);
+    $subject_description = trim($_POST['sdesc']);
+
+
+    if ($subject_name === '') {
+        $msg = '<p style="color:red;">Subject name cannot be blank.</p>';
+    } else {
+        $stmt = $pdo->prepare("INSERT INTO subjects (subject_name, subject_description) VALUES (:name, :description)");
+        $stmt->execute([':name' => $subject_name, ':description' => $subject_description]);
+        $msg = '<p style="color:green;">Subject added.</p>';
+    }
 }
 
 // edit subject
 if (isset($_POST['edit_subject'])) {
-    $stmt = $pdo->prepare(
-        "UPDATE subjects
-         SET subject_name = :name,
-             subject_description = :description
-         WHERE subject_id = :id"
-    );
+    $subject_id          = (int)$_POST['sid'];
+    $subject_name        = trim($_POST['sname']);
+    $subject_description = trim($_POST['sdesc']);
 
-    $stmt->execute([
-        ':name' => $_POST['subject_name'],
-        ':description' => $_POST['subject_description'],
-        ':id' => $_POST['subject_id']
-    ]);
+    if (!$subject_id) {
+        $msg = '<p style="color:red;">No subject selected.</p>';
+    } elseif ($subject_name === '') {
+        $msg = '<p style="color:red;">Name is required.</p>';
+    } else {
+        $stmt = $pdo->prepare(
+            "UPDATE subjects SET subject_name = :name, subject_description = :description WHERE subject_id = :id"
+        );
+        $stmt->execute([':name' => $subject_name, ':description' => $subject_description, ':id' => $subject_id]);
+        $msg = '<p style="color:green;">Subject updated.</p>';
+    }
+}
+
+// remove subject
+if (isset($_POST['delete_subject'])) {
+    $subject_id = (int)$_POST['sid'];
+    if ($subject_id) {
+        $stmt = $pdo->prepare("DELETE FROM subjects WHERE subject_id = :id");
+        $stmt->execute([':id' => $subject_id]);
+        $msg = '<p style="color:green;">Subject removed.</p>';
+    }
 }
 
 $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -51,17 +74,14 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAl
 </head>
 <body>
 
+
+<?php require 'header.php'; ?>
+
+
 <h2>Change Subjects</h2>
 
-<script>
-        function toggleForm() {
-            const choice = document.getElementById("formChoice").value;
-            document.getElementById("createForm").style.display =
-                choice === "create" ? "block" : "none";
-            document.getElementById("editForm").style.display =
-                choice === "edit" ? "block" : "none";
-        }
-</script>
+<?= $msg ?>
+
 
 <!-- FORM SELECTOR -->
 <label for="formChoice">Choose action:</label>
@@ -73,26 +93,30 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAl
 
 <hr>
 
+
 <!-- CREATE SUBJECT FORM -->
 <div id="createForm" style="display:none;">
     <h3>Create Subject</h3>
     <form method="post">
         <label>Subject Name</label><br>
-        <input type="text" name="subject_name" required><br><br>
+        <input type="text" name="sname" required><br><br>
+
 
         <label>Description</label><br>
-        <textarea name="subject_description" required></textarea><br><br>
+        <textarea name="sdesc"></textarea><br><br>
+
 
         <button type="submit" name="create_subject">Create</button>
     </form>
 </div>
 
+
 <!-- EDIT SUBJECT FORM -->
 <div id="editForm" style="display:none;">
     <h3>Edit Subject</h3>
-    <form method="post">
+    <form method="post" onsubmit="return confirm('Sure about this?');">
         <label>Select Subject</label><br>
-        <select name="subject_id" required>
+        <select name="sid" required>
             <?php foreach ($subjects as $subject): ?>
                 <option value="<?= $subject['subject_id'] ?>">
                     <?= htmlspecialchars($subject['subject_name']) ?>
@@ -100,41 +124,22 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY subject_name")->fetchAl
             <?php endforeach; ?>
         </select><br><br>
 
+
         <label>New Subject Name</label><br>
-        <input type="text" name="subject_name" required><br><br>
+        <input type="text" name="sname" required><br><br>
+
 
         <label>New Description</label><br>
-        <textarea name="subject_description" required></textarea><br><br>
+        <textarea name="sdesc"></textarea><br><br>
+
 
         <button type="submit" name="edit_subject">Update</button>
+        &nbsp;
+        <button type="submit" name="delete_subject" style="background:#c00;color:#fff;">Delete</button>
     </form>
 </div>
 
 
-<footer>
-    <?php if (empty($_SESSION['user_id'])): ?>
-        <a href="login.php">Login</a>
-    <?php else: ?>
-        <a href="logout.php">Logout</a>
-    <?php endif; ?>
-
-    <a href="course_search.php">Course Search</a>
-    <a href="enquiries.php">Make an Enquiry</a>
-
-    <!-- Only visible to admins -->
-    <?php if (!empty($_SESSION['is_admin']) && $_SESSION['is_admin'] === true): ?>
-        <hr>
-        <p><strong>Admin Tools</strong></p>
-        <ul>
-            <li><a href="change_subjects.php">Subject Management</a></li>
-            <li><a href="edit_accounts.php">Edit Accounts</a></li>
-            <li><a href="registration.php">Manage Users</a></li>
-            <li><a href="view_enquiries.php">View Enquiries</a></li>
-            <li><a href="edit_courses.php">Edit Courses</a></li>
-        </ul>
-    <?php endif; ?>
-</footer>
-
+<?php require 'footer.php'; ?>
 </body>
-
 </html>
